@@ -122,9 +122,11 @@ def _merge(
                 new_status = cl_station.status
             elif new_line_status == LineStatus.OPERATIVA:
                 new_status = StationStatus.OPERATIVA
+            elif not cl_line.affected_stations:
+                new_status = StationStatus.DESCONOCIDO
             else:
-                # metro.cl says the line has problems but didn't list this
-                # station among the affected ones
+                # metro.cl reports problems but this station is not listed
+                # among the affected stations.
                 new_status = StationStatus.OPERATIVA
             new_stations.append(MetroStation(
                 id=station.id,
